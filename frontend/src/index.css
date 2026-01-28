@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark theme colors matching AskFin */
+  --background: black;
+  --foreground: hsl(213, 31%, 91%);
+  --card: hsl(220, 13%, 8%);
+  --card-foreground: hsl(213, 31%, 91%);
+  --popover: hsl(224, 71%, 4%);
+  --popover-foreground: hsl(215, 20.2%, 65.1%);
+  --primary: #ff5a48;
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(222.2, 84%, 4.9%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(223, 47%, 11%);
+  --muted-foreground: hsl(215.4, 16.3%, 56.9%);
+  --accent: hsl(216, 34%, 17%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --border: hsl(216, 34%, 17%);
+  --input: hsl(216, 34%, 17%);
+  --ring: #ff5a48;
+  --radius: 0.5rem;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(161, 161, 170, 0.6), rgba(161, 161, 170, 0.8));
+  border-radius: 8px;
+  border: 1px solid rgba(161, 161, 170, 0.2);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(161, 161, 170, 0.8), rgb(161, 161, 170));
+  border-color: rgba(161, 161, 170, 0.4);
+  box-shadow: 0 0 8px rgba(161, 161, 170, 0.3);
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.7) rgba(0, 0, 0, 0.1);
+}
+
+/* Keyboard focus styles for accessibility */
+.focus-visible:focus {
+  @apply outline-none ring-2 ring-[#FF5A48] ring-offset-2 ring-offset-zinc-900;
+}
+
+/* Tooltip animations */
+@keyframes animate-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes animate-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.animate-in {
+  animation: animate-in 0.2s ease-out;
+}
+
+.animate-out {
+  animation: animate-out 0.2s ease-in;
+}
+
+@layer utilities {
+  .fade-in-0 {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .zoom-in-95 {
+    animation: zoomIn 0.2s ease-out;
+  }
+
+  .slide-in-from-top-2 {
+    animation: slideInFromTop 0.2s ease-out;
+  }
+
+  .slide-in-from-bottom-2 {
+    animation: slideInFromBottom 0.2s ease-out;
+  }
+
+  .slide-in-from-left-2 {
+    animation: slideInFromLeft 0.2s ease-out;
+  }
+
+  .slide-in-from-right-2 {
+    animation: slideInFromRight 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(8px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Performance optimizations for smooth animations */
+.animate-smooth {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+/* Hardware acceleration for file upload animations */
+[data-testid="enhanced-chat-input-container"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Force GPU acceleration on all animated elements */
+[data-testid="enhanced-chat-input-container"] * {
+  transform: translateZ(0);
+}
+
+/* Smooth transitions for file cards */
+[data-file-card] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Prevent layout shift during animations */
+.overflow-hidden {
+  contain: layout;
+}
+
+/* Optimize rendering performance */
+.will-change-transform {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Smooth scale animations without lag */
+[class*="border-zinc-"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* React-Toastify Custom Styles */
+.Toastify__toast-container {
+  z-index: 9999 !important;
+}
+
+.Toastify__toast {
+  background: #18181b !important;
+  border: 1px solid #ff5a48 !important;
+  border-radius: 12px !important;
+  font-family: "Outfit", system-ui, sans-serif !important;
+  padding: 16px 20px !important;
+  min-width: 350px !important;
+}
+
+.Toastify__toast--info {
+  background: linear-gradient(135deg, #18181b 0%, #1c1c1f 100%) !important;
+  border: 2px solid #ff5a48 !important;
+}
+
+.Toastify__toast--success {
+  background: linear-gradient(135deg, #18181b 0%, #1c1c1f 100%) !important;
+  border: 2px solid #10b981 !important;
+}
+
+.Toastify__toast--warning {
+  background: linear-gradient(135deg, #18181b 0%, #1c1c1f 100%) !important;
+  border: 2px solid #f59e0b !important;
+}
+
+.Toastify__toast--error {
+  background: linear-gradient(135deg, #18181b 0%, #1c1c1f 100%) !important;
+  border: 2px solid #ef4444 !important;
+}
+
+.Toastify__toast-body {
+  color: #fafafa !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  padding: 0 !important;
+}
+
+.Toastify__progress-bar {
+  background: #ff5a48 !important;
+  height: 3px !important;
+}
+
+.Toastify__toast--success .Toastify__progress-bar {
+  background: #10b981 !important;
+}
+
+.Toastify__close-button {
+  color: #a1a1aa !important;
+  opacity: 0.7 !important;
+  align-self: flex-start !important;
+  margin-top: 2px !important;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1 !important;
+  color: #fafafa !important;
+}
