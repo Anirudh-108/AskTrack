@@ -627,7 +627,7 @@ copies or substantial portions of the Software.
 
 ---
 
-## 👨‍💻 Authors
+## 👨‍💻 Author
 
 - **Anirudh Suryawanshi** - [MyGitHub](https://github.com/Anirudh-108/)
 
